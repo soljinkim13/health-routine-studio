@@ -1,0 +1,81 @@
+{
+  "metadata_count": 506,
+  "data_count": 506,
+  "levels": {
+    "beginner": 326,
+    "intermediate": 156,
+    "expert": 24
+  },
+  "all_eligible_ids_present": true,
+  "original_names_and_instructions_unchanged": true,
+  "all_korean_names_present": true,
+  "expert_search_query": "많이 어려운 등 운동",
+  "expert_results": [
+    "Alternating_Renegade_Row"
+  ],
+  "selected_expert_id": "Alternating_Renegade_Row",
+  "collection": {
+    "queries": [
+      "Alternating Renegade Row",
+      "Alternating Renegade Row how to perform original difficulty level",
+      "Alternating Renegade Row original instructions difficulty"
+    ],
+    "search": {
+      "status": "운동 자체 문서 검색만 수행",
+      "queries": [
+        "Alternating Renegade Row",
+        "Alternating Renegade Row how to perform original difficulty level",
+        "Alternating Renegade Row original instructions difficulty"
+      ]
+    },
+    "selected": [
+      "Alternating_Renegade_Row"
+    ],
+    "rejected": [],
+    "failures": [],
+    "cache_hit": false,
+    "item_fetches": [
+      {
+        "id": "Alternating_Renegade_Row",
+        "cache_hit": false,
+        "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Alternating_Renegade_Row.json",
+        "characters": 579
+      }
+    ]
+  },
+  "answer": "## 원본 난도와 메타데이터\n선택 운동은 **얼터네이팅 레니게이드 로우(Alternating Renegade Row)**이며, ID는 `Alternating_Renegade_Row`입니다. 원본 난도는 **expert(전문가 수준)**, 힘의 유형은 **당기기(pull)**, 운동 구조는 **복합 운동(compound)**으로 기록되어 있습니다. 이 난도 표시는 DB 분류이며 개인별 적합성이나 안전성을 보장하는 판단은 아닙니다. [근거 1]\n\n주동근은 **등 중앙부(middle back)**이고, 보조근은 **복부·이두근·가슴·광배근·삼두근**으로 기재되어 있습니다. 원본 DB의 `equipment`는 **케틀벨(kettlebells)**이며, 서비스 보완 필드인 `serviceRequiredEquipment`에도 케틀벨이 기록되어 있습니다. 두 필드는 출처가 다르며, 원본 장비 필드 자체를 전체 필요 장비 목록으로 해석해서는 안 됩니다. [근거 1]\n\n## 수행 방법 — 운동 설명 원문 기준\n1. **준비:** 케틀벨 두 개를 바닥에 어깨너비 정도로 놓습니다. 푸시업을 하듯 발끝과 손으로 몸을 지지하고, 몸을 곧게 편 상태에서 케틀벨 손잡이를 잡아 상체를 받칩니다. 원문에는 지지를 위해 발 간격을 넓혀야 할 수도 있다고 되어 있습니다. [근거 2]\n2. **한쪽 당기기:** 한쪽 케틀벨을 바닥으로 누르면서 반대쪽 케틀벨을 당깁니다. 당기는 쪽 견갑골을 뒤로 모으고 팔꿈치를 굽혀 케틀벨을 몸 옆으로 끌어옵니다. [근거 2][근거 3]\n3. **좌우 교대:** 들어 올린 케틀벨을 바닥에 내린 뒤 반대 손으로 같은 동작을 시작합니다. 원문은 “Repeat for several reps”라고 안내하지만, 구체적인 반복 횟수·세트·휴식 시간은 제시하지 않습니다. [근거 3]\n\n위 수행 안내는 **운동 설명 원문**, 난도와 근육·장비 정보는 **항목 메타데이터**를 요약한 것입니다. 제공 자료에는 별도의 일반 원칙이나 개인별 적합성·안전성을 판정할 근거가 없습니다. [근거 1][근거 2][근거 3]",
+  "answer_model": "gpt-6.1-sol",
+  "used_sources": [
+    {
+      "number": 1,
+      "kind": "항목 메타데이터",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Alternating_Renegade_Row.json",
+      "item_id": "Alternating_Renegade_Row",
+      "title": "얼터네이팅 레니게이드 로우 / Alternating Renegade Row",
+      "embedding_policy": "11821f9815e5efbc",
+      "id": "Alternating_Renegade_Row"
+    },
+    {
+      "number": 2,
+      "item_id": "Alternating_Renegade_Row",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Alternating_Renegade_Row.json",
+      "chunk": 0,
+      "kind": "운동 설명 원문",
+      "title": "얼터네이팅 레니게이드 로우 / Alternating Renegade Row",
+      "embedding_policy": "11821f9815e5efbc",
+      "doc_id": "Alternating_Renegade_Row:instructions",
+      "id": "Alternating_Renegade_Row:instructions:0"
+    },
+    {
+      "number": 3,
+      "title": "얼터네이팅 레니게이드 로우 / Alternating Renegade Row",
+      "embedding_policy": "11821f9815e5efbc",
+      "item_id": "Alternating_Renegade_Row",
+      "kind": "운동 설명 원문",
+      "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Alternating_Renegade_Row.json",
+      "chunk": 1,
+      "doc_id": "Alternating_Renegade_Row:instructions",
+      "id": "Alternating_Renegade_Row:instructions:1"
+    }
+  ]
+}

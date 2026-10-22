@@ -1,0 +1,45 @@
+{
+  "before": [
+    0,
+    0
+  ],
+  "after_static": [
+    180,
+    0
+  ],
+  "first_collection": {
+    "queries": [
+      "Dumbbell Bench Press",
+      "Dumbbell Bench Press how to perform",
+      "Dumbbell Bench Press 동적 수집 확인",
+      "Dumbbell Bench Press 수행 방법",
+      "Dumbbell Bench Press form tips"
+    ],
+    "selected": [
+      "Dumbbell_Bench_Press"
+    ],
+    "rejected": [
+      "acsm",
+      "pmc"
+    ],
+    "failures": [],
+    "cache_hit": false,
+    "item_fetches": [
+      {
+        "id": "Dumbbell_Bench_Press",
+        "cache_hit": false,
+        "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Dumbbell_Bench_Press.json",
+        "characters": 977
+      }
+    ]
+  },
+  "after_first_question": [
+    180,
+    2
+  ],
+  "repeat_cache_hit": true,
+  "after_repeat": [
+    180,
+    2
+  ]
+}

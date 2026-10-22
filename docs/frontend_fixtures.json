@@ -1,0 +1,440 @@
+{
+  "contractVersion": "1.0.0",
+  "fixtureType": "real-data-subset",
+  "fullCatalogCountAtExport": 506,
+  "notice": "실제 운동 데이터 일부와 코드 계산 예시입니다. 실제 API 응답이나 모델 답변은 아닙니다. catalog.total은 샘플 건수입니다.",
+  "catalog": {
+    "exercises": [
+      {
+        "id": "One-Arm_Dumbbell_Row",
+        "nameEn": "One-Arm Dumbbell Row",
+        "nameKo": "원암 덤벨 로우",
+        "aliases": [
+          "One-Arm Dumbbell Row",
+          "원암 덤벨 로우"
+        ],
+        "level": "beginner",
+        "equipment": "dumbbell",
+        "requiredEquipment": [
+          "bench",
+          "dumbbell"
+        ],
+        "primaryMuscles": [
+          "middle back"
+        ],
+        "secondaryMuscles": [
+          "biceps",
+          "lats",
+          "shoulders"
+        ],
+        "force": "pull",
+        "mechanic": "compound",
+        "instructionStepsEn": [
+          "Choose a flat bench and place a dumbbell on each side of it.",
+          "Place the right leg on top of the end of the bench, bend your torso forward from the waist until your upper body is parallel to the floor, and place your right hand on the other end of the bench for support.",
+          "Use the left hand to pick up the dumbbell on the floor and hold the weight while keeping your lower back straight. The palm of the hand should be facing your torso. This will be your starting position.",
+          "Pull the resistance straight up to the side of your chest, keeping your upper arm close to your side and keeping the torso stationary. Breathe out as you perform this step. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. Also, make sure that the force is performed with the back muscles and not the arms. Finally, the upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the dumbbell; therefore do not try to pull the dumbbell up using the forearms.",
+          "Lower the resistance straight down to the starting position. Breathe in as you perform this step.",
+          "Repeat the movement for the specified amount of repetitions.",
+          "Switch sides and repeat again with the other arm."
+        ],
+        "imageUrls": [
+          "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+          "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+        ],
+        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json"
+      },
+      {
+        "id": "Wide-Grip_Lat_Pulldown",
+        "nameEn": "Wide-Grip Lat Pulldown",
+        "nameKo": "와이드 그립 랫풀다운",
+        "aliases": [
+          "Wide-Grip Lat Pulldown",
+          "와이드 그립 랫풀다운",
+          "와이드그립 랫 풀다운",
+          "랫풀다운",
+          "랫 풀다운"
+        ],
+        "level": "beginner",
+        "equipment": "cable",
+        "requiredEquipment": [
+          "cable",
+          "machine"
+        ],
+        "primaryMuscles": [
+          "lats"
+        ],
+        "secondaryMuscles": [
+          "biceps",
+          "middle back",
+          "shoulders"
+        ],
+        "force": "pull",
+        "mechanic": "compound",
+        "instructionStepsEn": [
+          "Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.",
+          "Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+          "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+          "As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the bar; therefore do not try to pull down the bar using the forearms.",
+          "After a second at the contracted position squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.",
+          "Repeat this motion for the prescribed amount of repetitions."
+        ],
+        "imageUrls": [
+          "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/0.jpg",
+          "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/1.jpg"
+        ],
+        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json"
+      },
+      {
+        "id": "Dumbbell_Bench_Press",
+        "nameEn": "Dumbbell Bench Press",
+        "nameKo": "덤벨 벤치프레스",
+        "aliases": [
+          "Dumbbell Bench Press",
+          "덤벨 벤치프레스",
+          "덤벨 벤치 프레스"
+        ],
+        "level": "beginner",
+        "equipment": "dumbbell",
+        "requiredEquipment": [
+          "bench",
+          "dumbbell"
+        ],
+        "primaryMuscles": [
+          "chest"
+        ],
+        "secondaryMuscles": [
+          "shoulders",
+          "triceps"
+        ],
+        "force": "push",
+        "mechanic": "compound",
+        "instructionStepsEn": [
+          "Lie down on a flat bench with a dumbbell in each hand resting on top of your thighs. The palms of your hands will be facing each other.",
+          "Then, using your thighs to help raise the dumbbells up, lift the dumbbells one at a time so that you can hold them in front of you at shoulder width.",
+          "Once at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. The dumbbells should be just to the sides of your chest, with your upper arm and forearm creating a 90 degree angle. Be sure to maintain full control of the dumbbells at all times. This will be your starting position.",
+          "Then, as you breathe out, use your chest to push the dumbbells up. Lock your arms at the top of the lift and squeeze your chest, hold for a second and then begin coming down slowly. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
+          "Repeat the movement for the prescribed amount of repetitions of your training program."
+        ],
+        "imageUrls": [
+          "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/0.jpg",
+          "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bench_Press/1.jpg"
+        ],
+        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Dumbbell_Bench_Press.json"
+      },
+      {
+        "id": "Barbell_Squat",
+        "nameEn": "Barbell Squat",
+        "nameKo": "바벨 스쿼트",
+        "aliases": [
+          "Barbell Squat",
+          "바벨 스쿼트"
+        ],
+        "level": "beginner",
+        "equipment": "barbell",
+        "requiredEquipment": [
+          "barbell"
+        ],
+        "primaryMuscles": [
+          "quadriceps"
+        ],
+        "secondaryMuscles": [
+          "calves",
+          "glutes",
+          "hamstrings",
+          "lower back"
+        ],
+        "force": "push",
+        "mechanic": "compound",
+        "instructionStepsEn": [
+          "This exercise is best performed inside a squat rack for safety purposes. To begin, first set the bar on a rack to just below shoulder level. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.",
+          "Hold on to the bar using both arms at each side and lift it off the rack by first pushing with your legs and at the same time straightening your torso.",
+          "Step away from the rack and position your legs using a shoulder width medium stance with the toes slightly pointed out. Keep your head up at all times and also maintain a straight back. This will be your starting position. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances discussed in the foot stances section).",
+          "Begin to slowly lower the bar by bending the knees and hips as you maintain a straight posture with the head up. Continue down until the angle between the upper leg and the calves becomes slightly less than 90-degrees. Inhale as you perform this portion of the movement. Tip: If you performed the exercise correctly, the front of the knees should make an imaginary straight line with the toes that is perpendicular to the front. If your knees are past that imaginary line (if they are past your toes) then you are placing undue stress on the knee and the exercise has been performed incorrectly.",
+          "Begin to raise the bar as you exhale by pushing the floor with the heel of your foot as you straighten the legs again and go back to the starting position.",
+          "Repeat for the recommended amount of repetitions."
+        ],
+        "imageUrls": [
+          "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/0.jpg",
+          "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Squat/1.jpg"
+        ],
+        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+      },
+      {
+        "id": "Monster_Walk",
+        "nameEn": "Monster Walk",
+        "nameKo": "몬스터 워크",
+        "aliases": [
+          "Monster Walk",
+          "몬스터 워크"
+        ],
+        "level": "beginner",
+        "equipment": "bands",
+        "requiredEquipment": [
+          "bands"
+        ],
+        "primaryMuscles": [
+          "abductors"
+        ],
+        "secondaryMuscles": [],
+        "force": "pull",
+        "mechanic": "compound",
+        "instructionStepsEn": [
+          "Place a band around both ankles and another around both knees. There should be enough tension that they are tight when your feet are shoulder width apart.",
+          "To begin, take short steps forward alternating your left and right foot.",
+          "After several steps, do just the opposite and walk backward to where you started."
+        ],
+        "imageUrls": [
+          "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Monster_Walk/0.jpg",
+          "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Monster_Walk/1.jpg"
+        ],
+        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Monster_Walk.json"
+      },
+      {
+        "id": "Band_Hip_Adductions",
+        "nameEn": "Band Hip Adductions",
+        "nameKo": "밴드 힙 애덕션",
+        "aliases": [
+          "Band Hip Adductions",
+          "밴드 힙 애덕션"
+        ],
+        "level": "beginner",
+        "equipment": "bands",
+        "requiredEquipment": [
+          "bands"
+        ],
+        "primaryMuscles": [
+          "adductors"
+        ],
+        "secondaryMuscles": [],
+        "force": "pull",
+        "mechanic": "isolation",
+        "instructionStepsEn": [
+          "Anchor a band around a solid post or other object.",
+          "Stand with your left side to the post, and put your right foot through the band, getting it around the ankle.",
+          "Stand up straight and hold onto the post if needed. This will be your starting position.",
+          "Keeping the knee straight, raise your right legs out to the side as far as you can.",
+          "Return to the starting position and repeat for the desired rep count.",
+          "Switch sides."
+        ],
+        "imageUrls": [
+          "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Hip_Adductions/0.jpg",
+          "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Hip_Adductions/1.jpg"
+        ],
+        "sourceUrl": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Band_Hip_Adductions.json"
+      }
+    ],
+    "total": 6,
+    "equipmentLabels": {
+      "box": "박스",
+      "bosu ball": "보수볼",
+      "exercise ball": "짐볼",
+      "chair": "의자",
+      "pullup bar": "철봉",
+      "bench": "벤치",
+      "bands": "밴드",
+      "kettlebells": "케틀벨",
+      "body only": "맨몸",
+      "machine": "머신",
+      "cable": "케이블",
+      "barbell": "바벨",
+      "dumbbell": "덤벨"
+    },
+    "muscleLabels": {
+      "abdominals": "복부",
+      "abductors": "허벅지 바깥쪽",
+      "adductors": "허벅지 안쪽",
+      "biceps": "이두근",
+      "calves": "종아리",
+      "chest": "가슴",
+      "forearms": "전완근",
+      "glutes": "둔근",
+      "hamstrings": "허벅지 뒤쪽",
+      "lats": "광배근",
+      "lower back": "허리 아래쪽",
+      "middle back": "등 중앙",
+      "neck": "목",
+      "quadriceps": "허벅지 앞쪽",
+      "shoulders": "어깨",
+      "traps": "승모근",
+      "triceps": "삼두근"
+    },
+    "bodyGroups": {
+      "전체": [],
+      "상체": [
+        "chest",
+        "middle back",
+        "lats",
+        "lower back",
+        "shoulders",
+        "traps",
+        "biceps",
+        "triceps",
+        "forearms"
+      ],
+      "하체": [
+        "quadriceps",
+        "hamstrings",
+        "glutes",
+        "calves",
+        "adductors",
+        "abductors"
+      ],
+      "어깨": [
+        "shoulders",
+        "traps"
+      ],
+      "등": [
+        "middle back",
+        "lats",
+        "lower back"
+      ],
+      "가슴": [
+        "chest"
+      ],
+      "팔": [
+        "biceps",
+        "triceps",
+        "forearms"
+      ],
+      "복부": [
+        "abdominals"
+      ]
+    }
+  },
+  "routine": {
+    "routineId": "sample-routine",
+    "version": 1,
+    "rows": [
+      {
+        "rowId": "sample-row-1",
+        "exerciseId": "One-Arm_Dumbbell_Row",
+        "sets": 4,
+        "reps": 12
+      },
+      {
+        "rowId": "sample-row-2",
+        "exerciseId": "Dumbbell_Bench_Press",
+        "sets": 3,
+        "reps": 10
+      }
+    ]
+  },
+  "summary": {
+    "routineVersion": 1,
+    "totalSets": 7,
+    "minutes": 12.4,
+    "assumptions": {
+      "secondsPerRep": 3,
+      "restSeconds": 90,
+      "transitionSeconds": 60
+    },
+    "distribution": [
+      {
+        "muscle": "abdominals",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "abductors",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "adductors",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "biceps",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "calves",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "chest",
+        "exerciseCount": 1,
+        "setCount": 3
+      },
+      {
+        "muscle": "forearms",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "glutes",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "hamstrings",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "lats",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "lower back",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "middle back",
+        "exerciseCount": 1,
+        "setCount": 4
+      },
+      {
+        "muscle": "neck",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "quadriceps",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "shoulders",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "traps",
+        "exerciseCount": 0,
+        "setCount": 0
+      },
+      {
+        "muscle": "triceps",
+        "exerciseCount": 0,
+        "setCount": 0
+      }
+    ],
+    "missingMuscles": [
+      "abdominals",
+      "abductors",
+      "adductors",
+      "biceps",
+      "calves",
+      "forearms",
+      "glutes",
+      "hamstrings",
+      "lats",
+      "lower back",
+      "neck",
+      "quadriceps",
+      "shoulders",
+      "traps",
+      "triceps"
+    ],
+    "warnings": [
+      "여러 주동근을 가진 운동은 각 부위에 세트가 중복 집계됩니다."
+    ]
+  }
+}

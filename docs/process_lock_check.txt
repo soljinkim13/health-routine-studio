@@ -1,0 +1,1 @@
+PASS: second process refused while app owns local Chroma.

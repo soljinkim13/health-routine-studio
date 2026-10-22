@@ -1,0 +1,6 @@
+{
+  "url": "https://openapi.kspo.or.kr/web/service/SRVC_TODZ_VDO_PKG/TODZ_VDO_TRNG_GUIDE_I",
+  "status": 200,
+  "body": "{\"response\":{\"header\":{\"resultCode\":\"30\",\"resultMsg\":\"SERVICE KEY IS NOT REGISTERED ERROR\"},\"body\":{\"items\":{\"item\":[]}}}}",
+  "decision": "인증키 없음. 실제 영상 레코드/자막/설명은 확보하지 못함. 운동 DB 연결과 RAG 활용 보류."
+}

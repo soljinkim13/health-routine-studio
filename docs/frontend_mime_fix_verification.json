@@ -1,0 +1,19 @@
+{
+  "api_tests_passed": 8,
+  "assets": [
+    {
+      "path": "/assets/index-2Tp8mfhD.js",
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8",
+      "conditional_status": 200
+    },
+    {
+      "path": "/assets/index-Dq6lxhV7.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "conditional_status": 200
+    }
+  ],
+  "catalog_count": 506,
+  "browser_visual_verified": false
+}

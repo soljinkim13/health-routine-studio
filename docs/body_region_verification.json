@@ -1,0 +1,10 @@
+{
+  "focused_tests_passed": 8,
+  "lower_body_real_data_all_six_regions": true,
+  "specific_abductors_filter": true,
+  "ui_recommendation_test": true,
+  "banner_removed": true,
+  "images_moved_to_korean_detail": true,
+  "browser_visual_verified": false,
+  "note": "Tests passed. Sandbox temporary-directory cleanup printed a permission warning after completion."
+}

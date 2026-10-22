@@ -1,0 +1,35 @@
+{
+  "policy": {
+    "version": "token-safe-window-mean-v1",
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_tokens": 110,
+    "overlap_tokens": 20
+  },
+  "device": "cpu",
+  "cuda_available": false,
+  "dimensions": 384,
+  "model_max_tokens": 128,
+  "metadata_chars": {
+    "min": 375,
+    "median": 490.5,
+    "p90": 559,
+    "max": 648
+  },
+  "instructions_chars": {
+    "min": 186,
+    "median": 717.5,
+    "p90": 1113,
+    "max": 3301
+  },
+  "metadata_records": 506,
+  "metadata_embedding_windows": 1445,
+  "exercise_document_chunks": 1178,
+  "external_document_chunks": 209,
+  "encoded_input_token_lengths": {
+    "min": 22,
+    "median": 112.0,
+    "p90": 112,
+    "max": 112
+  },
+  "over_model_limit": 0
+}

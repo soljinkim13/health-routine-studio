@@ -1,0 +1,19 @@
+{
+  "http_health": 200,
+  "catalog_count": 506,
+  "search_matches": 4,
+  "translated_steps": 7,
+  "answer_model": "gpt-6.1-sol",
+  "answer_citations": 2,
+  "comparison_model": "gpt-6.1-sol",
+  "comparison_metadata_ids": [
+    "One-Arm_Dumbbell_Row",
+    "Wide-Grip_Lat_Pulldown"
+  ],
+  "recommendation_count": 4,
+  "swap_preserves_sets_reps": true,
+  "browser_visual_verified": false,
+  "python_tests_passed": 45,
+  "react_dom_tests_passed": 6,
+  "note": "React DOM tests use service mocks. HTTP verification uses actual data, backend, translation cache/API and live answer models. No browser visual automation."
+}

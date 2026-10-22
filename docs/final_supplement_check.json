@@ -1,0 +1,11 @@
+{
+  "server_health": 200,
+  "embedding_over_limit": 0,
+  "metadata_records": 506,
+  "completed_representative_questions": 5,
+  "archive_ok": true,
+  "planning_report_in_package": true,
+  "secrets_file_excluded": true,
+  "passed_tests": 28,
+  "expert_records": 24
+}

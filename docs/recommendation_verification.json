@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-22",
+  "feature": "routine recommendation and Korean instructions",
+  "tests_passed": 31,
+  "focused_ui_tests_passed": 6,
+  "translation_actual_steps": 7,
+  "translation_exercise": "One-Arm_Dumbbell_Row",
+  "http_health": 200,
+  "browser_visual_verified": false,
+  "recommendation_principles_llm_button_verified": false,
+  "note": "pytest passed; sandbox temporary-directory cleanup emitted permission warning after tests. Korean instruction translation validated with actual API; not all exercises translated."
+}

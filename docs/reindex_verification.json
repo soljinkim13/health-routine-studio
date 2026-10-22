@@ -1,0 +1,28 @@
+{
+  "before": [
+    180,
+    231
+  ],
+  "after": [
+    506,
+    231
+  ],
+  "policy": {
+    "version": "token-safe-window-mean-v1",
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_tokens": 110,
+    "overlap_tokens": 20
+  },
+  "restored_exercise_documents": [
+    "Barbell_Bench_Press_-_Medium_Grip",
+    "Barbell_Squat",
+    "Bent_Over_Two-Dumbbell_Row",
+    "Dumbbell_Bench_Press",
+    "One-Arm_Dumbbell_Row",
+    "Wide-Grip_Lat_Pulldown"
+  ],
+  "restored_general_sources": [
+    "공식 구성 원칙",
+    "논문 원문"
+  ]
+}

@@ -1,0 +1,5 @@
+.............                                                            [100%]
+13 passed in 10.83s
+
+
+UI follow-up after tab state update: 2 passed in 8.69s (actual separate run).

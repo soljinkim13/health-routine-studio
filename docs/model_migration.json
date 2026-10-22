@@ -1,0 +1,8 @@
+{
+  "requested_model": "gpt-6.1-sol",
+  "models_endpoint_status": 500,
+  "http_status": 200,
+  "returned_model": "gpt-6.1-sol",
+  "reply": "연결 확인",
+  "verified": true
+}

@@ -1,0 +1,99 @@
+{
+  "total": 876,
+  "strength": 584,
+  "empty_instructions": 5,
+  "empty_images": 3,
+  "missing_equipment": 77,
+  "duplicate_ids": [],
+  "duplicate_names": [],
+  "sha256": "5bb747e3fc658f095a60dcbf6d53c96627acdcc6ffb6fffde86f7e26995d40bf",
+  "collected_at": "2026-10-21T05:28:47Z",
+  "prepared_at": "2026-10-21T07:05:19Z",
+  "used_original_cache": true,
+  "cached_file_sha256": "b025ab39ba168130a0ce3eb85c2014f9f5859620448aa6a9262f7173f5318dc1",
+  "selected": 506,
+  "levels": {
+    "beginner": 326,
+    "intermediate": 156,
+    "expert": 24
+  },
+  "eligible_beginner_intermediate": 482,
+  "eligible_expert": 24,
+  "selection_policy": {
+    "category": "strength",
+    "levels": [
+      "beginner",
+      "intermediate",
+      "expert"
+    ],
+    "equipment": [
+      "dumbbell",
+      "barbell",
+      "cable",
+      "machine",
+      "body only",
+      "kettlebells",
+      "bands"
+    ],
+    "requires_instructions": true,
+    "sampling": false,
+    "maximum_count": null
+  },
+  "category_distribution": {
+    "strength": 584,
+    "stretching": 123,
+    "plyometrics": 61,
+    "strongman": 21,
+    "powerlifting": 38,
+    "cardio": 14,
+    "olympic weightlifting": 35
+  },
+  "field_missing": {
+    "equipment": 0,
+    "instructions": 0,
+    "images": 3,
+    "force": 6,
+    "mechanic": 3,
+    "secondaryMuscles": 187
+  },
+  "equipment": {
+    "dumbbell": 119,
+    "cable": 81,
+    "barbell": 104,
+    "body only": 73,
+    "machine": 57,
+    "kettlebells": 55,
+    "bands": 17
+  },
+  "muscles": {
+    "middle back": 23,
+    "lats": 20,
+    "chest": 61,
+    "quadriceps": 55,
+    "abdominals": 67,
+    "biceps": 45,
+    "shoulders": 101,
+    "hamstrings": 22,
+    "adductors": 2,
+    "triceps": 52,
+    "lower back": 3,
+    "calves": 13,
+    "traps": 12,
+    "forearms": 18,
+    "glutes": 9,
+    "neck": 2,
+    "abductors": 2
+  },
+  "excluded_expert": [
+    {
+      "id": "Mixed_Grip_Chin",
+      "equipment": "other",
+      "reason": "기존 주요 장비 범위 밖"
+    },
+    {
+      "id": "One_Arm_Chin-Up",
+      "equipment": "other",
+      "reason": "기존 주요 장비 범위 밖"
+    }
+  ]
+}

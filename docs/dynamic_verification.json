@@ -1,0 +1,46 @@
+{
+  "before": [
+    0,
+    0
+  ],
+  "after_static": [
+    506,
+    0
+  ],
+  "first_collection": {
+    "queries": [
+      "Dumbbell Bench Press",
+      "Dumbbell Bench Press 수행 방법"
+    ],
+    "search": {
+      "status": "운동 자체 문서 검색만 수행",
+      "queries": [
+        "Dumbbell Bench Press",
+        "Dumbbell Bench Press 수행 방법"
+      ]
+    },
+    "selected": [
+      "Dumbbell_Bench_Press"
+    ],
+    "rejected": [],
+    "failures": [],
+    "cache_hit": true,
+    "item_fetches": [
+      {
+        "id": "Dumbbell_Bench_Press",
+        "cache_hit": true,
+        "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Dumbbell_Bench_Press.json",
+        "characters": 977
+      }
+    ]
+  },
+  "after_first_question": [
+    506,
+    3
+  ],
+  "repeat_cache_hit": true,
+  "after_repeat": [
+    506,
+    3
+  ]
+}

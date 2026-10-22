@@ -1,0 +1,12 @@
+{
+  "tests_passed": 38,
+  "test_seconds": 17.94,
+  "ui_add_dedup_edit_reorder_delete": true,
+  "recommendation_single_swap_preserves_others": true,
+  "my_routine_single_swap_preserves_others": true,
+  "distribution_primary_muscle_sets": true,
+  "persistent_storage": false,
+  "browser_visual_verified": false,
+  "note": "AppTest and pure logic checks passed. Sandbox temporary-directory cleanup printed a permission warning after completion. New swap comparison AI button was not called in these tests.",
+  "http_health": 200
+}

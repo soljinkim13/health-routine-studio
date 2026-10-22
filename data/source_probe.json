@@ -1,0 +1,34 @@
+[
+  {
+    "source": "acsm",
+    "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+    "status": 200,
+    "usable_article": true,
+    "characters": 3818,
+    "successful_cached_article": true,
+    "cached_characters": 3818
+  },
+  {
+    "source": "pmc",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/",
+    "status": 200,
+    "usable_article": false,
+    "characters": 0,
+    "successful_cached_article": true,
+    "cached_characters": 127697
+  },
+  {
+    "source": "portal",
+    "url": "https://www.data.go.kr/data/15108846/openapi.do",
+    "status": 200,
+    "usable_article": false,
+    "characters": 0
+  },
+  {
+    "source": "pmc_oa",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC12965823",
+    "status": 404,
+    "usable_article": false,
+    "characters": 0
+  }
+]

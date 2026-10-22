@@ -1,0 +1,12 @@
+{
+  "prompt_artifacts_deleted": true,
+  "existing_app_prompt_code_preserved": true,
+  "frontend_handoff_archive_valid": true,
+  "fixture_exercises": 6,
+  "fixture_row_references_valid": true,
+  "fixture_total_sets": 7,
+  "typescript_compiled": false,
+  "typescript_note": "No tsc available in current environment; type file is handoff contract, not executed frontend.",
+  "real_http_api_implemented": false,
+  "application_logic_changed": false
+}

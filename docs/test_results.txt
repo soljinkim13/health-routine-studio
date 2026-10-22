@@ -1,0 +1,4 @@
+2026-10-22: pytest -q
+45 passed in 13.71s
+React: 6 passed; Vite production build passed.
+See design_integration_verification.json for actual HTTP/model checks.
