@@ -1,0 +1,76 @@
+{
+  "question": "DB 장비와 본문 보조 장비를 구분해서 두 문장으로 알려줘.",
+  "exercise_ids": [
+    "One-Arm_Dumbbell_Row"
+  ],
+  "measurement": "질문별 선별 캐시가 없는 첫 질문과 동일한 반복 질문의 실제 API 처리 시간",
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 17.59,
+      "status": 200,
+      "model": "gpt-6.1-sol",
+      "selection_cache_before": false,
+      "selection_cache_after": true,
+      "selection_cache_rewritten": false,
+      "citation_numbers": [
+        1,
+        4
+      ],
+      "source_kinds": [
+        "항목 메타데이터",
+        "운동 설명 원문"
+      ],
+      "answer": "원암 덤벨 로우는 초급·당기기·복합 운동으로, 주동근은 등 중부, 보조근은 이두근·광배근·어깨이며, 원본 DB의 equipment는 덤벨이지만 이 필드가 전체 필요 장비 목록을 뜻하지는 않습니다. [근거 1]\nDB 장비인 덤벨을 제외하면 본문에 나오는 보조 장비는 플랫 벤치이며, serviceRequiredEquipment의 벤치·덤벨 목록은 서비스가 보완한 필드로 원본 DB 필드와 구분됩니다. [근거 4] [근거 1]",
+      "before_chunks": 247,
+      "after_chunks": 247
+    },
+    {
+      "run": 2,
+      "seconds": 3.57,
+      "status": 200,
+      "model": "gpt-6.1-sol",
+      "selection_cache_before": true,
+      "selection_cache_after": true,
+      "selection_cache_rewritten": false,
+      "citation_numbers": [
+        1,
+        4
+      ],
+      "source_kinds": [
+        "항목 메타데이터",
+        "운동 설명 원문"
+      ],
+      "answer": "원암 덤벨 로우는 초급·당기기·복합 운동으로, 주동근은 등 중부, 보조근은 이두근·광배근·어깨이며, 원본 DB의 equipment는 덤벨입니다. [근거 1]\nDB 장비인 덤벨을 제외한 본문 보조 장비는 플랫 벤치이며, 서비스 보완 필드 serviceRequiredEquipment에는 벤치와 덤벨이 기재되어 있습니다. [근거 4] [근거 1]",
+      "before_chunks": 247,
+      "after_chunks": 247
+    }
+  ],
+  "collection_log": {
+    "queries": [
+      "One-Arm Dumbbell Row",
+      "One-Arm Dumbbell Row DB equipment accessory"
+    ],
+    "search": {
+      "status": "운동 자체 문서 검색만 수행",
+      "queries": [
+        "One-Arm Dumbbell Row",
+        "One-Arm Dumbbell Row DB equipment accessory"
+      ]
+    },
+    "selected": [
+      "One-Arm_Dumbbell_Row"
+    ],
+    "rejected": [],
+    "failures": [],
+    "cache_hit": false,
+    "item_fetches": [
+      {
+        "id": "One-Arm_Dumbbell_Row",
+        "cache_hit": true,
+        "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json",
+        "characters": 1265
+      }
+    ]
+  }
+}

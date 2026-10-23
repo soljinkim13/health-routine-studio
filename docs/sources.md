@@ -1,34 +1,27 @@
 # 데이터 출처와 이용 조건
 
-확인일: 2026-10-21. 무료 열람과 공개 저장소 재배포 허용을 구분한다. 라이선스가 확인되지 않은 원문을 공개 저장소에 포함하지 않는다.
+제출자: 김진솔 / 자료 확인일: 2026-10-21~22
 
-| 자료 | 실제 확보·용도 | 이용 조건과 배포 판단 |
+| 자료 | 확보 내용·용도 | 이용 조건·배포 방식 |
 |---|---|---|
-| [free-exercise-db](https://github.com/yuhonas/free-exercise-db) | 전체 JSON 876건, 현재 유효 후보 506건 전체 사용. 정적 속성과 질문 시 개별 수행 방법 원문 | 저장소 [LICENSE.md](https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE.md)는 Unlicense. 저장소가 JSON·이미지 사용을 안내한다. 원문 ID·영문명·출처를 보존하고 라이선스를 동봉한다. |
-| [ACSM 2026 공식 설명](https://acsm.org/resistance-training-guidelines-update-2026/) | 공식 HTML 본문 3818자 확보. 구성 원칙 근거. 공식 WordPress 검색 API의 실제 후보 응답 확인 | 페이지에 전체 원문을 자유롭게 재배포할 수 있다는 명시적 라이선스를 확인하지 못했다. 전체 HTML·추출 본문·임베딩 저장소는 로컬 비공개 캐시만 사용하고 공개 저장소/제출 소스 패키지에서 제외한다. 링크·출처·자체 기술 설명만 제공한다. |
-| [PMC12965823 논문](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/) | 본문 확보 성공. 일부 재요청에서 차단 페이지가 반환되어 성공한 원문 캐시를 보존. 구성 원칙 근거 | 원문에 CC BY-NC-ND 4.0 명시. 저자·출처 표시와 비상업 조건으로 변경하지 않은 원문 공유를 허용하지만 변경·상업 사용을 제한한다. 청킹·번역 결과 전체의 재배포 가능성을 임의로 확장하지 않는다. 이 프로젝트는 전체 원문과 가공 본문을 공개 패키지에 넣지 않고 원문 링크를 제공한다. |
-| [국민체력100 동영상 정보](https://www.data.go.kr/data/15108846/openapi.do) | 공식 Swagger 명세 확보. 실제 API는 인증 오류 응답만 확보. 영상 레코드·자막은 미확보 | 포털은 공공누리 제1유형(출처표시) 안내. 실제 영상의 별도 권리와 본문 응답은 추가 확인 필요. 현재 기본 데이터와 RAG 근거에 포함하지 않는다. |
+| [free-exercise-db](https://github.com/yuhonas/free-exercise-db) | 전체 운동 JSON 876건, 사용 운동 506건. 속성·수행 원문·사진 경로 | [Unlicense](https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE.md). 원문 ID·영문명·출처 보존, JSON·라이선스 동봉. 사진은 원문 이미지 주소로 표시 |
+| [ACSM 2026 공식 설명](https://acsm.org/resistance-training-guidelines-update-2026/) | 공식 HTML 본문 3818자. 빈도·운동량·강도·점진성 구성 원칙 | 웹페이지 열람 조건에 따라 원문은 로컬 비공개 캐시로 관리. 제출물은 출처·원문 링크·자체 설계 설명을 제공 |
+| [PMC12965823](https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/) | ACSM Position Stand 대응 논문 본문. 공식 구성 원칙 보완 | 원문 표기 CC BY-NC-ND 4.0. 저자·출처·비상업·변경 금지 조건을 구분해 기록. 제출물은 서지·링크·자체 기술 설명을 제공하고 본문·청크는 로컬 캐시로 관리 |
 
 논문: Currier BS, D’Souza AC 외. *American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews*. Medicine & Science in Sports & Exercise. 2026;58(4):851–872. DOI: [10.1249/MSS.0000000000003897](https://doi.org/10.1249/MSS.0000000000003897).
 
-## 국민체력100 확인 범위
+## 원본과 가공 정보
 
-공식 명세에는 `vdo_ttl_nm`(영상 제목), `file_url`(영상 URL), `vdo_desc`(영상 설명), 운동명·운동부위·근육명·장비 등 필드가 있다. 제목·URL만 제공한다고 단정하지 않는다. 실제 레코드에 설명이 얼마나 채워져 있는지는 확인하지 못했다.
+원본 출처는 [전체 JSON](https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json)이다. 수집일·원본 해시·항목 수·분포·결측은 audit.json에 저장했다. 원본 ID와 영어 설명을 보존하고, 한국어 이름·별칭은 검색 보조 정보로 추가했다. 본문에 명시된 장비는 serviceRequiredEquipment로 분리했다.
 
-명세의 실제 endpoint에 키 없이 요청한 결과 HTTP 200이지만 응답 resultCode는 `30`, `SERVICE KEY IS NOT REGISTERED ERROR`, item은 빈 목록이었다. 성공 데이터로 간주하지 않는다. 사용하려면 공공데이터포털에서 해당 API 활용 승인을 받고 serviceKey로 실제 레코드를 확인해야 한다. 키를 채팅이나 Git에 넣지 않는다.
+현재 기준은 strength·초급/중급/전문가급·수행 설명 있음·지원 장비다. 지원 장비는 dumbbell, barbell, cable, machine, body only, kettlebells, bands다. 유효 운동 전체 506건을 사용하며 초·중급 482건과 전문가급 24건을 포함한다.
 
-영상 자체를 읽거나 자막을 확보했다고 주장하지 않는다. 향후 활용하더라도 본문을 확인하기 전에는 링크 보조자료만 허용하고, 운동 이름 유사도만으로 DB 연결을 확정하지 않는다.
+사진·force·mechanic·보조근 결측은 화면에서 미제공·미기재로 표시한다. DB 장비 필드와 수행 본문의 보조 장비를 함께 확인하며, 보조근 빈 목록의 의미를 미기재로 유지한다.
 
-## 데이터 검사와 가공
+## 외부 자료의 수집과 연결
 
-원본 SHA256과 수집일·누락·중복·장비·근육 분포는 `data/audit.json`에 있다. 초기에는 180개를 그룹별로 선별했으나 사용자 지시에 따라 할당·수량 제한을 제거했다. 현재는 근력·설명 있음·주요 장비 조건을 통과한 초·중급 482개와 전문가급 24개, 총 506개를 모두 사용한다. 원본 `expert` 값을 보존하며 `advanced`라는 새 난도로 변환하지 않는다. 전문가급 중 equipment=`other`인 2개는 기존 장비 기준에서 제외하고 사유를 기록했다. 수동 임상 검증을 마친 데이터셋이라는 뜻은 아니다.
+운동 원문은 원본 ID의 개별 JSON과 영어 이름을 대조한다. 구성 원칙 문서는 확인한 ACSM 공식 URL과 대응 논문을 global 자료로 연결한다. 네트워크 응답의 성공 상태와 본문 내용까지 확인해 캐시한다.
 
-한국어 이름은 LLM으로 추가한 검색용 번역이다. 원문 ID와 영문명을 그대로 유지하며, 표준 해부학·운동 명명법의 전문가 감수는 미완료다. 장비 보완은 본문의 명시 단어를 보수적으로 추출한 서비스 가공 필드다. 세트·반복·휴식·대체 운동 관계를 출처 데이터에 있던 필드처럼 추가하지 않는다.
+수집 요청은 User-Agent, 타임아웃, 429/5xx 재시도·backoff, 호출 간격을 적용한다. 운동 원문·검색어·질문별 선별 결과를 캐시해 반복 호출을 줄인다. 출처 URL·제목·종류는 청크 메타데이터와 인용 목록에 유지한다.
 
-## 수집 예절·캐시
-
-2026-10-22 추가 검토: [WRKOUT 비교 기록](wrkout_comparison.md). 공식 약관이 API 데이터의 저장·캐시·배포를 금지하므로 현재의 수집·Chroma 색인 기반 데이터로 전환하지 않았다. 문서 열람만 수행했고 WRKOUT 데이터 API 호출은 0회다.
-
-Requests에 식별 가능한 User-Agent, 요청 타임아웃, 429/5xx 재시도와 backoff를 둔다. 운동 원문 간격 0.2초, 공식 본문 수집 간격 1초를 적용한다. 이미 수집한 운동·검색어·질문 결과는 캐시한다. 검색 대상 URL은 코드의 확인된 출처로 제한한다. 접근 차단·인증 실패는 기록하고 가짜 데이터로 대체하지 않는다.
-
-공개 가능한 자료: 선별 운동 JSON, 원본 운동 JSON, 운동 DB 라이선스, 자체 코드·문서, 공식 API 명세와 비민감 오류 결과. 제외할 자료: `.env`, 외부 HTML·본문 캐시, Chroma, 모델 캐시, 복구 저장소. 별도의 데이터 제공 계약을 검토한 결과라는 법률 판단은 아니다.
+사용자 환경 설정은 서버 .env로 관리하고, 제출용 .env.example에는 설정 항목과 기본값을 제공한다.

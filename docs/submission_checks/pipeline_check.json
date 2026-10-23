@@ -1,0 +1,232 @@
+{
+  "data_count": 506,
+  "before_index": [
+    506,
+    247
+  ],
+  "first_index": [
+    506,
+    247
+  ],
+  "second_index": [
+    506,
+    247
+  ],
+  "metadata_sample": {
+    "id": "One-Arm_Dumbbell_Row",
+    "name": "One-Arm Dumbbell Row",
+    "name_ko": "원암 덤벨 로우",
+    "aliases": [
+      "One-Arm Dumbbell Row",
+      "원암 덤벨 로우"
+    ],
+    "level": "beginner",
+    "equipment": "dumbbell",
+    "force": "pull",
+    "mechanic": "compound",
+    "primaryMuscles": [
+      "middle back"
+    ],
+    "secondaryMuscles": [
+      "biceps",
+      "lats",
+      "shoulders"
+    ],
+    "serviceRequiredEquipment": [
+      "bench",
+      "dumbbell"
+    ],
+    "provenanceNote": "equipment는 원본 DB의 단일 장비 필드다. serviceRequiredEquipment는 서비스가 설명 원문에서 보완한 장비 목록이며 원본 DB 필드가 아니다."
+  },
+  "metadata_stored": "{\"id\": \"One-Arm_Dumbbell_Row\", \"name\": \"One-Arm Dumbbell Row\", \"name_ko\": \"원암 덤벨 로우\", \"aliases\": [\"One-Arm Dumbbell Row\", \"원암 덤벨 로우\"], \"level\": \"beginner\", \"equipment\": \"dumbbell\", \"force\": \"pull\", \"mechanic\": \"compound\", \"primaryMuscles\": [\"middle back\"], \"secondaryMuscles\": [\"biceps\", \"lats\", \"shoulders\"], \"serviceRequiredEquipment\": [\"bench\", \"dumbbell\"], \"provenanceNote\": \"equipment는 원본 DB의 단일 장비 필드다. serviceRequiredEquipment는 서비스가 설명 원문에서 보완한 장비 목록이며 원본 DB 필드가 아니다.\"}",
+  "chunk_variants": [
+    {
+      "size": 110,
+      "overlap": 0,
+      "count": 3,
+      "max_encoded_tokens": 112,
+      "ids": [
+        "One-Arm_Dumbbell_Row:instructions:0",
+        "One-Arm_Dumbbell_Row:instructions:1",
+        "One-Arm_Dumbbell_Row:instructions:2"
+      ]
+    },
+    {
+      "size": 110,
+      "overlap": 20,
+      "count": 4,
+      "max_encoded_tokens": 112,
+      "ids": [
+        "One-Arm_Dumbbell_Row:instructions:0",
+        "One-Arm_Dumbbell_Row:instructions:1",
+        "One-Arm_Dumbbell_Row:instructions:2",
+        "One-Arm_Dumbbell_Row:instructions:3"
+      ]
+    },
+    {
+      "size": 60,
+      "overlap": 10,
+      "count": 6,
+      "max_encoded_tokens": 62,
+      "ids": [
+        "One-Arm_Dumbbell_Row:instructions:0",
+        "One-Arm_Dumbbell_Row:instructions:1",
+        "One-Arm_Dumbbell_Row:instructions:2",
+        "One-Arm_Dumbbell_Row:instructions:3",
+        "One-Arm_Dumbbell_Row:instructions:4",
+        "One-Arm_Dumbbell_Row:instructions:5"
+      ]
+    }
+  ],
+  "policy": {
+    "version": "token-safe-window-mean-v1",
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "chunk_tokens": 110,
+    "overlap_tokens": 20
+  },
+  "after_restore": [
+    506,
+    247
+  ],
+  "top_k": [
+    {
+      "k": 1,
+      "count": 8,
+      "sources": [
+        {
+          "id": "Barbell_Squat",
+          "kind": "항목 메타데이터",
+          "item_id": "Barbell_Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+        },
+        {
+          "id": "Barbell_Squat:instructions:2",
+          "kind": "운동 설명 원문",
+          "item_id": "Barbell_Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+        },
+        {
+          "id": "global:4670646e07f0537c:2",
+          "kind": "공식 구성 원칙",
+          "item_id": "global",
+          "url": "https://acsm.org/resistance-training-guidelines-update-2026/"
+        },
+        {
+          "id": "global:6e6ec7cc06b404db:161",
+          "kind": "논문 원문",
+          "item_id": "global",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/"
+        },
+        {
+          "id": "Barbell_Squat:instructions:0",
+          "kind": "운동 설명 원문",
+          "item_id": "Barbell_Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+        },
+        {
+          "id": "Barbell_Squat:instructions:1",
+          "kind": "운동 설명 원문",
+          "item_id": "Barbell_Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+        },
+        {
+          "id": "Barbell_Squat:instructions:3",
+          "kind": "운동 설명 원문",
+          "item_id": "Barbell_Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+        },
+        {
+          "id": "Barbell_Squat:instructions:4",
+          "kind": "운동 설명 원문",
+          "item_id": "Barbell_Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "count": 11,
+      "sources": [
+        {
+          "id": "Barbell_Squat",
+          "kind": "항목 메타데이터",
+          "item_id": "Barbell_Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+        },
+        {
+          "id": "Barbell_Squat:instructions:2",
+          "kind": "운동 설명 원문",
+          "item_id": "Barbell_Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+        },
+        {
+          "id": "Barbell_Squat:instructions:0",
+          "kind": "운동 설명 원문",
+          "item_id": "Barbell_Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+        },
+        {
+          "id": "Barbell_Squat:instructions:1",
+          "kind": "운동 설명 원문",
+          "item_id": "Barbell_Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+        },
+        {
+          "id": "Barbell_Squat:instructions:3",
+          "kind": "운동 설명 원문",
+          "item_id": "Barbell_Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+        },
+        {
+          "id": "Barbell_Squat:instructions:4",
+          "kind": "운동 설명 원문",
+          "item_id": "Barbell_Squat",
+          "url": "https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json"
+        },
+        {
+          "id": "global:4670646e07f0537c:2",
+          "kind": "공식 구성 원칙",
+          "item_id": "global",
+          "url": "https://acsm.org/resistance-training-guidelines-update-2026/"
+        },
+        {
+          "id": "global:4670646e07f0537c:5",
+          "kind": "공식 구성 원칙",
+          "item_id": "global",
+          "url": "https://acsm.org/resistance-training-guidelines-update-2026/"
+        },
+        {
+          "id": "global:4670646e07f0537c:1",
+          "kind": "공식 구성 원칙",
+          "item_id": "global",
+          "url": "https://acsm.org/resistance-training-guidelines-update-2026/"
+        },
+        {
+          "id": "global:6e6ec7cc06b404db:161",
+          "kind": "논문 원문",
+          "item_id": "global",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/"
+        },
+        {
+          "id": "global:6e6ec7cc06b404db:88",
+          "kind": "논문 원문",
+          "item_id": "global",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823/"
+        }
+      ]
+    }
+  ],
+  "langgraph_mermaid": "---\nconfig:\n  flowchart:\n    curve: linear\n---\ngraph TD;\n\t__start__([<p>__start__</p>]):::first\n\tretrieve(retrieve)\n\tgenerate(generate)\n\t__end__([<p>__end__</p>]):::last\n\t__start__ --> retrieve;\n\tretrieve --> generate;\n\tgenerate --> __end__;\n\tclassDef default fill:#f2f0ff,line-height:1.2\n\tclassDef first fill-opacity:0\n\tclassDef last fill:#bfb6fc\n",
+  "citation_check": {
+    "actual": [
+      2,
+      3
+    ],
+    "uncited_count": 0
+  },
+  "tracked_source_key_scan": {
+    "files": 96,
+    "result": "통과"
+  },
+  "completed_at": "2026-10-23"
+}

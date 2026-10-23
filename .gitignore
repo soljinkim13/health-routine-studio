@@ -11,6 +11,7 @@ data/chroma-recovery*/
 frontend/node_modules/
 frontend/dist/
 output/
+outputs/**/*.inspect.ndjson
 data/translations/
 docs/screenshots/
 /AI코어프로젝트_2회차_요구사항정의서_배포용.pdf

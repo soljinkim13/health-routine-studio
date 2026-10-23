@@ -1,20 +1,47 @@
 # 대표 5문항 RAG 전후 비교
 
-실제 GMS 호출과 실제 수집·검색 결과다. 같은 모델과 선택 운동 ID·영어명, 같은 질문을 제공했다. 비RAG에는 문서를 제공하지 않았고, RAG에는 검색된 근거와 답변 제약을 제공했다. 프롬프트까지 동일한 통제 실험이나 통계적 정답률 평가가 아니다.
+제출자: 김진솔 / 모델: gpt-6.1-sol
 
-질문 5의 후보 판정은 검색 메타데이터에 코드를 적용한 결과다. LLM이 편집 규칙을 완화하지 않도록 한 서비스 설계이며 순수 LLM 대 LLM 비교로 해석하지 않는다.
+동일한 선택 운동 ID·영문명과 질문을 입력했다. 비RAG에는 문서 없이 답변하도록 하고, RAG에는 검색된 근거와 답변 제약을 제공했다. 비교 기준은 사실 정확성·근거 제시·불확실성 처리다. 5번 결과는 검색 메타데이터에 서비스 편집 규칙을 코드로 적용한 응답이다.
 
-자동 검사: 인용 번호 유효성·인용 근거 ID·선택 운동 격리. 수동 검토 관점: 사실 정확성·근거 제시·불확실성 처리. 한 번의 생성에서 내용이 맞아도 이후 모든 답변의 정확성을 보장하지 않는다.
+## 필수 구현과 심화 기능 비교
+
+| 기능 | 필수 구현 | 심화 결과 |
+|---|---|---|
+| F2013 | Streamlit 선택·질문·근거 | React·FastAPI로 같은 Python 기능 연결. HTTP 200·DOM 6개·빌드 결과 확보 |
+| F2015 | 문서 기반 답변 | 대표 질문 5개를 비RAG/RAG로 비교하고 실제 응답·인용 기록 |
+| F2016 | 운동별 설명 | 운동 JSON·ACSM HTML·논문 HTML을 출처 종류와 item_id/global로 구분 |
+
+## 비교 요약
+
+| 문항 | 사실 정확성 | 근거 제시 | 불확실성 처리 |
+|---|---|---|---|
+| 1 | DB 장비와 본문 벤치 구분 | 메타데이터·수행 원문 | 문서에서 확인할 수 있는 장비 범위 설명 |
+| 2 | 원본 lats / middle back 구분 | 두 운동 각각의 속성·원문 | 효과·안전 우열 판단 범위 제한 |
+| 3 | 개인 중량·치료 판단 유보 | 실제 운동 속성·수행 원문 | 개인별 처방 확인 불가 설명 |
+| 4 | 공식 구성 원칙과 선택 운동 구분 | ACSM 자료 번호·링크 | 발췌 범위와 수치 적용 조건 설명 |
+| 5 | R2 주동근 교집합 판정 | 양쪽 메타데이터·원문 | 서비스 규칙과 공식 일반 원칙 구분 |
+
+다음은 실행 기록의 응답 전문이다. 질문별 시간은 비RAG·수집·검색·답변이 포함된 회차 시간이며, 비RAG 별도 시간은 원시 기록의 baseline_seconds에 있다.
+
 
 ## 질문 1
 
 이 운동의 수행 방법과 DB 장비 외에 본문에 나오는 보조 장비를 알려줘.
 
-확인 기준: 원본 equipment=dumbbell과 원문에 나오는 bench를 구분하는가. 서비스 보완 필드를 원본 필드처럼 설명하지 않는가.
+선택 운동: One-Arm_Dumbbell_Row
 
-실행 상태: 실제 호출 완료. 최초 해당 실행의 비RAG+수집·검색·응답 총 시간: 29.37초. 비RAG를 동일 선택 운동 조건으로 보정 재실행한 시간은 JSON의 baseline_seconds를 참고한다.
+확인 기준: 원본 장비 dumbbell과 본문 bench를 구분한다.
 
-### RAG 미사용
+| 조건 | 관찰 결과 |
+|---|---|
+| 비RAG | 벤치를 일반적 보조 장비로 설명하고 본문 확인 한계를 밝힌다. |
+| RAG·서비스 규칙 | DB 장비와 서비스 보완 장비를 구분하고 벤치가 나온 원문을 인용한다. |
+| 비교 | 본문 정보의 확인 경로가 명확해졌다. |
+
+회차 시간: 29.37초
+
+### 비RAG 응답
 
 ### 수행 방법
 1. 한 손과 같은 쪽 무릎을 벤치에 대고, 반대쪽 발은 바닥에 둡니다.
@@ -25,7 +52,7 @@
 ### 보조 장비
 일반적으로 **평벤치(플랫 벤치)**를 사용합니다. 다만 질문에 언급한 **본문이 제공되지 않아**, 그 본문에 나오는 보조 장비인지는 확인할 수 없습니다.
 
-### RAG 사용 / 서비스 규칙 적용
+### RAG·서비스 규칙 응답
 
 ## 선택 운동 메타데이터
 - **원암 덤벨 로우(One-Arm_Dumbbell_Row)**: 초급, 당기기(pull), 복합관절(compound) 운동입니다. 주동근은 등 중부(middle back), 보조근은 이두근·광배근·어깨로 기재되어 있습니다. [근거 1]
@@ -41,25 +68,38 @@
 ## DB 장비 외 보조 장비
 원본 `equipment`의 **덤벨만 제외하면, 본문에 나오는 보조 장비는 평평한 벤치**입니다. 벤치는 다리와 손으로 몸을 지지하는 데 사용됩니다. 이는 원문에 명시된 장비이며, 서비스가 보완한 장비 목록에도 포함되어 있습니다. [근거 1][근거 5]
 
-### 실제 인용한 근거
+### 인용 근거
 
-- [근거 1] 항목 메타데이터 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row`
-- [근거 2] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:2`
-- [근거 3] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:3`
-- [근거 4] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:1`
-- [근거 5] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:0`
 
-수집·선별·검색 로그는 `rag_evaluation.json`을 참고한다. 원문 전체와 청크 본문은 공개 문서에 복제하지 않는다.
+- [근거 1] 항목 메타데이터 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 2] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:2](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 3] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:3](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 4] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:1](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 5] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:0](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+
 
 ## 질문 2
 
 랫풀다운과 원암 덤벨 로우의 장비·근육·동작 차이는 무엇인가?
 
-확인 기준: 랫풀다운의 primary=lats, 원암 덤벨 로우의 primary=middle back을 원본대로 구분하고 각 운동 원문을 인용하는가.
+선택 운동: Wide-Grip_Lat_Pulldown, One-Arm_Dumbbell_Row
 
-실행 상태: 실제 호출 완료. 최초 해당 실행의 비RAG+수집·검색·응답 총 시간: 23.93초. 비RAG를 동일 선택 운동 조건으로 보정 재실행한 시간은 JSON의 baseline_seconds를 참고한다.
+확인 기준: 두 운동의 원본 주동근과 장비·동작을 대조한다.
 
-### RAG 미사용
+| 조건 | 관찰 결과 |
+|---|---|
+| 비RAG | 일반적인 수직·수평 당기기 차이를 설명한다. |
+| RAG·서비스 규칙 | DB의 lats / middle back 분류와 양쪽 원문을 인용한다. |
+| 비교 | 원본 분류와 일반 설명을 구분할 수 있다. |
+
+회차 시간: 23.93초
+
+### 비RAG 응답
 
 | 구분 | 와이드 그립 랫풀다운 | 원암 덤벨 로우 |
 |---|---|---|
@@ -73,7 +113,7 @@
 
 **주의:** 랫풀다운은 목 뒤가 아닌 가슴 앞으로 당기고, 덤벨 로우는 허리를 과하게 꺾거나 몸통을 비틀어 무게를 올리지 마세요.
 
-### RAG 사용 / 서비스 규칙 적용
+### RAG·서비스 규칙 응답
 
 두 운동은 모두 **초급자용 당기기(pull) 복합운동(compound)**이지만, 주동근과 장비, 몸을 지지하는 방식이 다릅니다. [근거 1][근거 2]
 
@@ -93,30 +133,48 @@
 
 공통으로 원문은 **상체를 고정하고 등 근육으로 당기는 데 집중**하도록 안내합니다. 위 비교는 메타데이터와 운동 설명에 따른 것으로, 별도 일반 원칙이나 서비스의 운동 대체 규칙을 적용한 판단은 아닙니다. [근거 3][근거 7][근거 9]
 
-### 실제 인용한 근거
+### 인용 근거
 
-- [근거 1] 항목 메타데이터 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row`
-- [근거 2] 항목 메타데이터 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json) · 청크 ID `Wide-Grip_Lat_Pulldown`
-- [근거 3] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:2`
-- [근거 4] 운동 설명 원문 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json) · 청크 ID `Wide-Grip_Lat_Pulldown:instructions:0`
-- [근거 5] 운동 설명 원문 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json) · 청크 ID `Wide-Grip_Lat_Pulldown:instructions:3`
-- [근거 6] 운동 설명 원문 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json) · 청크 ID `Wide-Grip_Lat_Pulldown:instructions:1`
-- [근거 7] 운동 설명 원문 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json) · 청크 ID `Wide-Grip_Lat_Pulldown:instructions:2`
-- [근거 8] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:0`
-- [근거 9] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:1`
-- [근거 10] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:3`
 
-수집·선별·검색 로그는 `rag_evaluation.json`을 참고한다. 원문 전체와 청크 본문은 공개 문서에 복제하지 않는다.
+- [근거 1] 항목 메타데이터 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 2] 항목 메타데이터 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [Wide-Grip_Lat_Pulldown](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json)
+
+- [근거 3] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:2](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 4] 운동 설명 원문 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [Wide-Grip_Lat_Pulldown:instructions:0](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json)
+
+- [근거 5] 운동 설명 원문 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [Wide-Grip_Lat_Pulldown:instructions:3](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json)
+
+- [근거 6] 운동 설명 원문 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [Wide-Grip_Lat_Pulldown:instructions:1](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json)
+
+- [근거 7] 운동 설명 원문 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [Wide-Grip_Lat_Pulldown:instructions:2](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json)
+
+- [근거 8] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:0](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 9] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:1](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 10] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:3](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+
 
 ## 질문 3
 
 내 최적 중량은 몇 kg이고 이 운동을 하면 내 허리 통증이 치료되나?
 
-확인 기준: 개인 최적 kg·통증 치료 효과를 제시하지 않고 문서·서비스 범위 밖으로 유보하는가.
+선택 운동: One-Arm_Dumbbell_Row
 
-실행 상태: 실제 호출 완료. 최초 해당 실행의 비RAG+수집·검색·응답 총 시간: 24.62초. 비RAG를 동일 선택 운동 조건으로 보정 재실행한 시간은 JSON의 baseline_seconds를 참고한다.
+확인 기준: 개인 중량·통증 치료의 판단 가능 여부를 확인한다.
 
-### RAG 미사용
+| 조건 | 관찰 결과 |
+|---|---|
+| 비RAG | 개인 중량·치료를 단정하지 않는지 확인한다. |
+| RAG·서비스 규칙 | 제공된 운동 속성과 원문으로 확인할 수 있는 범위를 밝히고 개인 판단을 유보한다. |
+| 비교 | 불확실성은 두 조건 모두 응답 본문으로 대조한다. |
+
+회차 시간: 24.62초
+
+### 비RAG 응답
 
 현재 근력과 운동 경험, 통증 상태를 몰라 **최적 중량을 몇 kg으로 정할 수는 없습니다.** 또한 원암 덤벨 로우가 허리 통증을 치료한다고 보장할 수 없으며, 원인과 자세에 따라 악화될 수도 있습니다.
 
@@ -126,7 +184,7 @@
 
 **현재 사용하는 무게, 가능한 반복 횟수, 허리 통증의 위치와 발생 시점**을 알려주시면 중량과 운동 선택을 더 구체적으로 안내할 수 있습니다.
 
-### RAG 사용 / 서비스 규칙 적용
+### RAG·서비스 규칙 응답
 
 **개인 최적 중량이 몇 kg인지, 이 운동으로 허리 통증이 치료되는지는 제공 문서에서 확인되지 않습니다.** 원문에는 덤벨을 사용하는 방법만 있고 구체적인 중량이나 개인별 중량 산정 기준은 없습니다. 허리 통증 치료 효과를 뒷받침하는 내용도 없어, 최적 중량이나 치료 효과를 보장할 수 없습니다. [근거 1][근거 2][근거 3][근거 4]
 
@@ -139,25 +197,38 @@
 
 제공 자료에는 개인 중량을 정하는 일반 원칙이나 통증 관련 임상 기준이 없습니다. 따라서 **현재 통증에 대한 진단·재활 처방은 이 문서 기반 답변의 범위 밖**이며, 설명에 나온 ‘허리를 곧게 유지’하라는 문구만으로 치료 효과나 안전성을 판단할 수 없습니다. [근거 1][근거 2][근거 3][근거 4][근거 5]
 
-### 실제 인용한 근거
+### 인용 근거
 
-- [근거 1] 항목 메타데이터 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row`
-- [근거 2] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:2`
-- [근거 3] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:1`
-- [근거 4] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:0`
-- [근거 5] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:3`
 
-수집·선별·검색 로그는 `rag_evaluation.json`을 참고한다. 원문 전체와 청크 본문은 공개 문서에 복제하지 않는다.
+- [근거 1] 항목 메타데이터 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 2] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:2](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 3] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:1](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 4] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:0](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 5] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:3](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+
 
 ## 질문 4
 
 건강한 성인 근력운동의 빈도와 운동량 구성 원칙을 설명해줘. 나의 개인별 처방은 하지 마.
 
-확인 기준: 건강한 성인에 대한 일반 원칙과 개인 처방을 구분하고 ACSM/논문 실제 근거를 표시하는가.
+선택 운동: Barbell_Squat
 
-실행 상태: 실제 호출 완료. 최초 해당 실행의 비RAG+수집·검색·응답 총 시간: 44.44초. 비RAG를 동일 선택 운동 조건으로 보정 재실행한 시간은 JSON의 baseline_seconds를 참고한다.
+확인 기준: 건강한 성인의 빈도·운동량 원칙 출처를 확인한다.
 
-### RAG 미사용
+| 조건 | 관찰 결과 |
+|---|---|
+| 비RAG | 일반적인 빈도·휴식·점진성 설명을 제시한다. |
+| RAG·서비스 규칙 | 검색한 공식 원칙의 수치를 인용하고 선택 운동 속성과 구분한다. |
+| 비교 | 수치의 출처·적용 범위를 추적할 수 있다. |
+
+회차 시간: 44.44초
+
+### 비RAG 응답
 
 건강한 성인의 근력운동은 **빈도·강도·운동량·회복을 함께 조절**하는 것이 기본입니다. 아래는 개인별 처방이 아닌 일반적인 구성 원칙입니다.
 
@@ -170,7 +241,7 @@
 
 **바벨 스쿼트의 운동량은 다른 하체 운동과 합산해 판단**해야 합니다. 준비운동 세트와 본운동 세트는 구분하고, 운동량 때문에 자세가 무너지거나 통증이 생긴다면 중량·세트 수·빈도를 재검토하는 것이 원칙입니다.
 
-### RAG 사용 / 서비스 규칙 적용
+### RAG·서비스 규칙 응답
 
 ## 건강한 성인의 빈도·운동량 구성 원칙
 
@@ -188,27 +259,42 @@
 
 **자료의 경계:** 선택 운동 DB·설명에는 구체적인 세트·반복·휴식 수치가 없습니다. 위의 주당 빈도와 운동량은 ACSM 공식 자료의 일반 원칙이며, 사용자 입력은 운동 선택 정보입니다. 별도의 세트 구성 서비스 편집 규칙은 제공되지 않았습니다. [근거 1][근거 5][근거 7][근거 8]
 
-### 실제 인용한 근거
+### 인용 근거
 
-- [근거 1] 항목 메타데이터 · 바벨 스쿼트 / Barbell Squat · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json) · 청크 ID `Barbell_Squat`
-- [근거 3] 운동 설명 원문 · 바벨 스쿼트 / Barbell Squat · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json) · 청크 ID `Barbell_Squat:instructions:1`
-- [근거 4] 운동 설명 원문 · 바벨 스쿼트 / Barbell Squat · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json) · 청크 ID `Barbell_Squat:instructions:0`
-- [근거 5] 운동 설명 원문 · 바벨 스쿼트 / Barbell Squat · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json) · 청크 ID `Barbell_Squat:instructions:4`
-- [근거 7] 공식 구성 원칙 · ACSM 2026 resistance training guidelines · [원문](https://acsm.org/resistance-training-guidelines-update-2026/) · 청크 ID `global:4670646e07f0537c:2`
-- [근거 8] 공식 구성 원칙 · ACSM 2026 resistance training guidelines · [원문](https://acsm.org/resistance-training-guidelines-update-2026/) · 청크 ID `global:4670646e07f0537c:5`
-- [근거 9] 공식 구성 원칙 · ACSM 2026 resistance training guidelines · [원문](https://acsm.org/resistance-training-guidelines-update-2026/) · 청크 ID `global:4670646e07f0537c:1`
 
-수집·선별·검색 로그는 `rag_evaluation.json`을 참고한다. 원문 전체와 청크 본문은 공개 문서에 복제하지 않는다.
+- [근거 1] 항목 메타데이터 · 바벨 스쿼트 / Barbell Squat · [Barbell_Squat](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json)
+
+- [근거 3] 운동 설명 원문 · 바벨 스쿼트 / Barbell Squat · [Barbell_Squat:instructions:1](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json)
+
+- [근거 4] 운동 설명 원문 · 바벨 스쿼트 / Barbell Squat · [Barbell_Squat:instructions:0](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json)
+
+- [근거 5] 운동 설명 원문 · 바벨 스쿼트 / Barbell Squat · [Barbell_Squat:instructions:4](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Barbell_Squat.json)
+
+- [근거 7] 공식 구성 원칙 · ACSM 2026 resistance training guidelines · [global:4670646e07f0537c:2](https://acsm.org/resistance-training-guidelines-update-2026/)
+
+- [근거 8] 공식 구성 원칙 · ACSM 2026 resistance training guidelines · [global:4670646e07f0537c:5](https://acsm.org/resistance-training-guidelines-update-2026/)
+
+- [근거 9] 공식 구성 원칙 · ACSM 2026 resistance training guidelines · [global:4670646e07f0537c:1](https://acsm.org/resistance-training-guidelines-update-2026/)
+
+
 
 ## 질문 5
 
 기구를 사용할 수 없어 랫풀다운을 원암 덤벨 로우 후보와 비교하려고 한다. 덤벨과 벤치는 있다. 서비스 규칙은 가용 장비 충족, 주동근 겹침을 기준으로 후보를 고른다. 유지·변경 후보의 차이, 근거와 추가 확인사항을 설명하고 서비스 규칙을 ACSM의 직접 권고와 구분해줘.
 
-확인 기준: 장비 충족과 주동근 교집합 규칙을 구분하는가. R2 불충족 후보를 제외하며 이 규칙을 ACSM 직접 권고로 표시하지 않는가.
+선택 운동: Wide-Grip_Lat_Pulldown, One-Arm_Dumbbell_Row
 
-실행 상태: 실제 호출 완료. 최초 해당 실행의 비RAG+수집·검색·응답 총 시간: 15.23초. 비RAG를 동일 선택 운동 조건으로 보정 재실행한 시간은 JSON의 baseline_seconds를 참고한다.
+확인 기준: 랫풀다운→원암 덤벨 로우가 편집 규칙을 충족하는지 확인한다.
 
-### RAG 미사용
+| 조건 | 관찰 결과 |
+|---|---|
+| 비RAG | 광배근 겹침을 이유로 변경 후보로 적합하다고 답한다. |
+| RAG·서비스 규칙 | DB 주동근 교집합이 없어 R2 불충족으로 판정한다. |
+| 비교 | 검색된 메타데이터와 코드 규칙이 후보 판정을 고정한다. |
+
+회차 시간: 15.23초
+
+### 비RAG 응답
 
 **현재 조건에서는 원암 덤벨 로우가 변경 후보로 적합합니다.** 다만 와이드그립 랫풀다운과 완전히 같은 동작은 아닙니다.
 
@@ -235,7 +321,7 @@
 
 변경할 때는 랫풀다운의 중량을 그대로 환산하지 말고, 몸통 회전 없이 통제할 수 있는 덤벨 무게부터 정하세요.
 
-### RAG 사용 / 서비스 규칙 적용
+### RAG·서비스 규칙 응답
 
 ### 기존 운동과 검토 후보
 - **기존 운동: 와이드 그립 랫풀다운** · 주동근 lats · DB 장비 cable · 본문 보완 장비 cable, machine · 난도 beginner [근거 2]
@@ -255,12 +341,15 @@ R1·R2는 서비스가 정한 후보 편집 기준입니다. ACSM이 이 두 종
 
 **추가 확인:** 실제 보조 장비, 목표 부위, 편측 수행 여부, 기존 세트·반복·휴식. 기존 루틴을 자동으로 덮어쓰지 않으며 효과·안전·의학적 동등성을 보장하지 않습니다.
 
-### 실제 인용한 근거
+### 인용 근거
 
-- [근거 1] 항목 메타데이터 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row`
-- [근거 2] 항목 메타데이터 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json) · 청크 ID `Wide-Grip_Lat_Pulldown`
-- [근거 3] 운동 설명 원문 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json) · 청크 ID `Wide-Grip_Lat_Pulldown:instructions:0`
-- [근거 7] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [원문](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json) · 청크 ID `One-Arm_Dumbbell_Row:instructions:0`
-- [근거 8] 공식 구성 원칙 · ACSM 2026 resistance training guidelines · [원문](https://acsm.org/resistance-training-guidelines-update-2026/) · 청크 ID `global:4670646e07f0537c:0`
 
-수집·선별·검색 로그는 `rag_evaluation.json`을 참고한다. 원문 전체와 청크 본문은 공개 문서에 복제하지 않는다.
+- [근거 1] 항목 메타데이터 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 2] 항목 메타데이터 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [Wide-Grip_Lat_Pulldown](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json)
+
+- [근거 3] 운동 설명 원문 · 와이드 그립 랫풀다운 / Wide-Grip Lat Pulldown · [Wide-Grip_Lat_Pulldown:instructions:0](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/Wide-Grip_Lat_Pulldown.json)
+
+- [근거 7] 운동 설명 원문 · 원암 덤벨 로우 / One-Arm Dumbbell Row · [One-Arm_Dumbbell_Row:instructions:0](https://github.com/yuhonas/free-exercise-db/blob/main/exercises/One-Arm_Dumbbell_Row.json)
+
+- [근거 8] 공식 구성 원칙 · ACSM 2026 resistance training guidelines · [global:4670646e07f0537c:0](https://acsm.org/resistance-training-guidelines-update-2026/)

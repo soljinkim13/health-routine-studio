@@ -1,0 +1,213 @@
+{
+  "checked_at": "2026-10-23",
+  "browser_visual_verified": true,
+  "screen_count": 22,
+  "technical_record_screens": 9,
+  "search": {
+    "query": "덤벨과 벤치로 할 수 있는 초급 등 운동",
+    "matches": 4
+  },
+  "rag_answer": {
+    "metadata_citation": 1,
+    "instruction_citation": 5,
+    "expert_notice_visible": true
+  },
+  "no_evidence": {
+    "mode": "original",
+    "question": "개인 최적 중량은 몇 kg인가요?",
+    "abstained": true,
+    "no_citation_notice": true
+  },
+  "item_history_isolated_and_restored": true,
+  "comparison_answer_visible": true,
+  "routine_edit": {
+    "available_equipment": [
+      "barbell"
+    ],
+    "kept": "Barbell_Squat",
+    "candidate_for": "One-Arm_Dumbbell_Row",
+    "candidate": "Bent_Over_Barbell_Row",
+    "difference_rules_sources_visible": true
+  },
+  "recommendation": {
+    "group": "하체",
+    "count": 6,
+    "sets": 18,
+    "minutes": 32,
+    "regions": [
+      "abductors",
+      "adductors",
+      "hamstrings",
+      "glutes",
+      "calves",
+      "quadriceps"
+    ]
+  },
+  "narrow_recommendation": "abductors",
+  "workbench_sets_and_order_edited": true,
+  "missing_key_and_index": {
+    "isolated_environment": true,
+    "metadata_count": 0,
+    "key_status": "missing",
+    "guidance_visible": true
+  },
+  "missing_key_error": "한국어 번역을 위해 서버의 GMS_KEY 설정이 필요합니다.",
+  "legacy_equipment_change_fix": "version 참조를 선언하고 장비 변경 후 실제 후보 결과 대조",
+  "screens": [
+    {
+      "file": "01_조건검색_진행상태.jpg",
+      "requirement": "F2011·F2012",
+      "sha256": "beff04ea8f7be1d3710c8c7b0f505747cbd70b0254a72e0eaed6d12c72ae06cc"
+    },
+    {
+      "file": "02_자연어조건_운동카드.jpg",
+      "requirement": "F2009·F2011",
+      "sha256": "dec391ab666fb062865ceb6e704adc651113b2f39ba5e8606a1b4ffa6c8727ee"
+    },
+    {
+      "file": "03_운동상세_한국어설명.jpg",
+      "requirement": "F2009",
+      "sha256": "de31ebe9999d271d82fe538a812962ba4a4afc499db55596a41ee1d38ab8fe46"
+    },
+    {
+      "file": "04_화면내_사진확대.jpg",
+      "requirement": "추가 기능",
+      "sha256": "46418ccf5fcbef6bce9b711b66119254f01f1f34611ae9558ec4e794a0d07a67"
+    },
+    {
+      "file": "05_RAG답변_진행상태.jpg",
+      "requirement": "F2012",
+      "sha256": "1b925f8d073ba5ed852044f7590ff9a7b2cb1f2bf61a47900ad83cf5af1ca191"
+    },
+    {
+      "file": "06_RAG답변_전문가안내.jpg",
+      "requirement": "F2007·F2012",
+      "sha256": "19af7dbdc7dabaaf8cdc79e64d11e45bed679ed992bdabd5e418907fb5f78310"
+    },
+    {
+      "file": "07_인용근거_운동원문.jpg",
+      "requirement": "F2008·F2016",
+      "sha256": "6d6102f19edf0260190fec3ac634eb489fa0629383dafbb52c413c633dadee14"
+    },
+    {
+      "file": "08_인용근거_메타데이터.jpg",
+      "requirement": "F2008·F2016",
+      "sha256": "0ecb33d9218d9cc4b8e0430ee5e21b2c43de17e7063c6218378fc3f9dfe9a066"
+    },
+    {
+      "file": "09_확인불가_무인용안내.jpg",
+      "requirement": "F2007·F2008",
+      "sha256": "d9eddad4916464384d0997681f11b8221b0ae69c610de163a6abd639f822fa2e"
+    },
+    {
+      "file": "10_운동별대화_분리.jpg",
+      "requirement": "F2009",
+      "sha256": "c5e3b7dc412f58a8c7c0b5dcaf36a11a26d2542f6fee380e9e6fd5b106e58902"
+    },
+    {
+      "file": "11_운동별대화_복원.jpg",
+      "requirement": "F2009",
+      "sha256": "f5410ddbb75e3e19665cd27549c179cfb51b10046b78724d85d5a8c7fa65515c"
+    },
+    {
+      "file": "12_운동비교_속성.jpg",
+      "requirement": "F2010",
+      "sha256": "bcdc68bd05ca5b8a008c5de7fd7ec6f9823449178c8440d29957e6ba5770af50"
+    },
+    {
+      "file": "13_운동비교_답변과근거.jpg",
+      "requirement": "F2010·F2013",
+      "sha256": "b50d7070304a2e583478d63b3c50091b9f17347f7fd16cb47e0ebbe330350c0d"
+    },
+    {
+      "file": "14_기존루틴_유지와수정후보.jpg",
+      "requirement": "F2010",
+      "sha256": "bea6505d2177c163d02436d989bd809931feecab65efdcb3a37a1461221e7177"
+    },
+    {
+      "file": "15_수정후보_차이와문서근거.jpg",
+      "requirement": "F2010·F2008",
+      "sha256": "6e5ac3b13aaf6a97269894c9198d1e1c98ffbdd22a7b3cd379ecb64aab8d0c90"
+    },
+    {
+      "file": "16_하체추천_6개부위.jpg",
+      "requirement": "F2010",
+      "sha256": "5fb48c5138e3f1fecc73bae26503cd1bc6a9e8d86540931aba3da7a3ee2656e6"
+    },
+    {
+      "file": "17_내루틴_순서세트분포.jpg",
+      "requirement": "F2010",
+      "sha256": "a4d8396c87e47492fda3529ec18089e1bbc6bd9989d3621016d32c18bdc3ca3f"
+    },
+    {
+      "file": "18_세부근육_허벅지바깥쪽.jpg",
+      "requirement": "F2010·F2011",
+      "sha256": "857e8c19a17b35d9f49672d5934950dcd0acd37ec78d2889e9d81afc0b17e90f"
+    },
+    {
+      "file": "19_키없음_색인없음_안내.jpg",
+      "requirement": "F2012",
+      "sha256": "8cf7015a32f8031288f2160d1243f24e1b83d77d992a23f46230b7ee2faaa7de"
+    },
+    {
+      "file": "20_오류안내_내부정보보호.jpg",
+      "requirement": "NF2004",
+      "sha256": "cebcf8f1968618050dadf120c1eaeca509e50c743e971fa702b93c0b69453d0a"
+    },
+    {
+      "file": "21_모호한난도_확인요청.jpg",
+      "requirement": "F2011·F2012",
+      "sha256": "b341f7916624cca9f8c41bfe7c68bd13aefb99efa34216ebbf1ab68e6d6e8ed0"
+    },
+    {
+      "file": "22_검색결과없음_안내.jpg",
+      "requirement": "F2012",
+      "sha256": "d59349979577d9811b75c2752089906bba551efbdf70164154210c06dbd9dde1"
+    },
+    {
+      "file": "23_항목수_컬렉션_메타데이터.jpg",
+      "requirement": "F2001·F2002",
+      "sha256": "84f7a0115718a31b4195e31edc04da86e28f1c1810202a8a8e8d95c2b1910fdc"
+    },
+    {
+      "file": "24_재색인_중복방지.jpg",
+      "requirement": "F2002",
+      "sha256": "a1e20d60b38c8e5d5d637064b6b6663d3f2ae33d6ffe0c9c6a71ee11a33fb1ff"
+    },
+    {
+      "file": "25_검색어_후보선별_캐시.jpg",
+      "requirement": "F2003·F2004·NF2002",
+      "sha256": "260f91096bbb4abc3c63cb1d26efe679f126010eac1758140f9a260d2e4dcf01"
+    },
+    {
+      "file": "26_청크크기_중복길이.jpg",
+      "requirement": "F2005",
+      "sha256": "a052ae5feb3a6866f066647e55e546051704d0a0971b9caf742ea7e6e23c198c"
+    },
+    {
+      "file": "27_Topk_검색근거비교.jpg",
+      "requirement": "F2006",
+      "sha256": "9914b59fecf9259fbaf7830a1c6790c8f61b33a824fb5a9edfeded335fe35883"
+    },
+    {
+      "file": "28_LangGraph_두노드.jpg",
+      "requirement": "F2007",
+      "sha256": "ee27d67bcf0e01f8d7602c7c0c4bc8dfb3e6adc8952893dd4020c721ff55f654"
+    },
+    {
+      "file": "29_첫질문_반복질문_시간.jpg",
+      "requirement": "NF2001",
+      "sha256": "280a43756bfb9b83568db73850cb093b55aa6872b74f90c2936e22f38c12f68b"
+    },
+    {
+      "file": "30_RAG전후_5문항비교.jpg",
+      "requirement": "F2015·F2016",
+      "sha256": "b2fb013aee91fb2916d6aad2b15acd68db6e1ccce007a263e7ba65339f495ee9"
+    },
+    {
+      "file": "31_모듈_호출정책_키검사.jpg",
+      "requirement": "NF2003·NF2005~NF2007",
+      "sha256": "37d0e6d6b70a7c371c186dae78e87170b146b3f85f1c34665e40479bb6f2a6e0"
+    }
+  ]
+}
